@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Facebook UI Clone</title>
+  <link rel="icon" type="image/x-icon" href="https://images.unsplash.com/photo-1662947851950-2a8090a016d7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZmFjZWJvb2slMjBsb2dvfGVufDB8fDB8fHww">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --fb-blue: #1877f2;
+      --fb-green: #42b72a;
+      --fb-gray: #f0f2f5;
+      --fb-dark-gray: #65676b;
+      --fb-light-gray: #e4e6eb;
+    }
+    
+    body {
+      background-color: var(--fb-gray);
+      font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+      padding-top: 40px;
+      padding-bottom: 60px;
+    }
+    
+    /* Custom Status Bar */
+    .status-bar {
+      background-color: #000;
+      color: #fff;
+      font-size: 14px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      padding: 4px 12px;
+    }
+    
+    /* Header Styling */
+    .fb-header {
+      background-color: #fff;
+      border-bottom: 1px solid #dddfe2;
+      position: fixed;
+      top: 20px;
+      left: 0;
+      right: 0;
+      z-index: 1020;
+      padding: 8px 0;
+    }
+    
+    .fb-logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--fb-blue);
+    }
+    
+    .nav-icon {
+      font-size: 20px;
+      color: var(--fb-dark-gray);
+      position: relative;
+      padding: 8px 12px;
+    }
+    
+    .nav-icon.active {
+      color: var(--fb-blue);
+    }
+    
+    .notification-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background-color: #fa3e3e;
+      color: white;
+      border-radius: 50%;
+      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Story Section */
+    .story-section {
+      margin-top: 80px;
+    }
+    
+    .story-card {
+      position: relative;
+      height: 200px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      flex: 0 0 auto;
+      width: 110px;
+    }
+    
+    .story-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .story-text {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 0 5px;
+    }
+    
+    .create-story {
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    }
+    
+    .story-add {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: var(--fb-blue);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid white;
+    }
+    
+    .story-ring {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      right: 5px;
+      bottom: 5px;
+      border: 3px solid var(--fb-blue);
+      border-radius: 10px;
+    }
+    
+    /* Post Card */
+    .post-card {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 16px;
+      border: none;
+    }
+    
+    .post-header {
+      padding: 12px 16px;
+    }
+    
+    .post-profile-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+    
+    .post-user {
+      font-weight: 600;
+      display: block;
+    }
+    
+    .post-time {
+      font-size: 13px;
+      color: var(--fb-dark-gray);
+    }
+    
+    .post-menu {
+      color: var(--fb-dark-gray);
+      cursor: pointer;
+    }
+    
+    .post-content {
+      padding: 0 16px 12px;
+      font-size: 15px;
+    }
+    
+    .post-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+    }
+    
+    .post-stats {
+      padding: 10px 16px;
+      border-bottom: 1px solid #dddfe2;
+      color: var(--fb-dark-gray);
+      font-size: 15px;
+    }
+    
+    .post-actions {
+      display: flex;
+      justify-content: space-around;
+      padding: 5px 0;
+    }
+    
+    .post-action-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 8px 0;
+      color: var(--fb-dark-gray);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      margin: 0 5px;
+    }
+    
+    .post-action-btn:hover {
+      background-color: var(--fb-gray);
+    }
+    
+    .post-action-btn i {
+      margin-right: 5px;
+    }
+    
+    /* Create Post Section */
+    .create-post {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 16px;
+      padding: 12px 16px;
+    }
+    
+    .create-post-input {
+      background-color: var(--fb-gray);
+      border: none;
+      border-radius: 20px;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    
+    /* Bottom Navigation */
+    .bottom-nav {
+      background-color: #fff;
+      border-top: 1px solid #dddfe2;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1020;
+      padding: 8px 0;
+    }
+    
+    .bottom-nav-icon {
+      font-size: 20px;
+      color: var(--fb-dark-gray);
+      position: relative;
+    }
+    
+    .bottom-nav-icon.active {
+      color: var(--fb-blue);
+    }
+    
+    /* Custom scrollbar for stories */
+    .stories-container {
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    
+    .stories-container::-webkit-scrollbar {
+      height: 4px;
+    }
+    
+    .stories-container::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    .stories-container::-webkit-scrollbar-thumb {
+      background: #bcc0c4;
+      border-radius: 4px;
+    }
+    
+    /* Custom utility classes */
+    .text-fb-blue {
+      color: var(--fb-blue);
+    }
+    
+    .bg-fb-gray {
+      background-color: var(--fb-gray);
+    }
+  </style>
+</head>
+<body>
+  <!-- Status Bar -->
+  <div class="status-bar d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-2">
+      <span class="time">10:44 PM</span>
+      <span><i class="fa-brands fa-snapchat"></i></span>
+      <span><i class="fa-brands fa-linkedin"></i></span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <span><i class="fa-solid fa-signal"></i></span>
+      <span class="network">1.80 M/S</span>
+      <span><i class="fa-solid fa-wifi"></i></span>
+      <span><i class="fa-solid fa-signal"></i></span>
+      <span><i class="fa-solid fa-battery-three-quarters"></i></span>
+      <span class="battery">75%</span>
+    </div>
+  </div>
+
+  <!-- Facebook Header -->
+  <header class="fb-header">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="fb-logo">facebook</div>
+        <div class="d-flex align-items-center d-none d-md-flex">
+          <a href="#" class="nav-icon active"><i class="fa-solid fa-house"></i></a>
+          <a href="#" class="nav-icon position-relative">
+            <i class="fa-solid fa-film"></i>
+            <span class="notification-badge">4</span>
+          </a>
+          <a href="#" class="nav-icon"><i class="fa-solid fa-user-group"></i></a>
+          <a href="#" class="nav-icon position-relative">
+            <i class="fa-solid fa-store"></i>
+            <span class="notification-badge">2</span>
+          </a>
+          <a href="#" class="nav-icon position-relative">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notification-badge">8</span>
+          </a>
+          <a href="#" class="nav-icon"><i class="fa-solid fa-bars"></i></a>
+          <a href="#" class="nav-icon"><i class="fa-solid fa-plus"></i></a>
+          <a href="#" class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+          <a href="#" class="nav-icon"><i class="fa-brands fa-facebook-messenger"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mt-4">
+    <!-- Create Post Section -->
+    <div class="create-post mb-3">
+      <div class="d-flex align-items-center">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="profile" class="post-profile-img me-3">
+        <input type="text" class="create-post-input flex-grow-1" placeholder="What's on your mind?" readonly>
+        <button class="btn btn-link text-success ms-2"><i class="fa-regular fa-image fa-lg"></i></button>
+      </div>
+    </div>
+
+    <!-- Stories Section -->
+    <div class="story-section mb-4">
+      <div class="stories-container d-flex gap-3">
+        <div class="story-card create-story">
+          <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Your Story" class="story-img">
+          <div class="story-add"><i class="fa-solid fa-plus"></i></div>
+          <span class="story-text">Create story</span>
+        </div>
+        <div class="story-card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=200" alt="Shahbaz Qureshi" class="story-img">
+          <div class="story-ring"></div>
+          <span class="story-text">Shahbaz Qureshi</span>
+        </div>
+        <div class="story-card">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200" alt="Md Abbachi Khan" class="story-img">
+          <div class="story-ring"></div>
+          <span class="story-text">Md Abbachi Khan</span>
+        </div>
+        <div class="story-card">
+          <img src="https://images.unsplash.com/photo-1479936343636-73cdc5aae0c3?w=200" alt="Muhammad Riaz" class="story-img">
+          <div class="story-ring"></div>
+          <span class="story-text">Muhammad Riaz</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feed Posts -->
+    <div class="post-card card mb-3">
+      <div class="post-header d-flex align-items-center position-relative">
+        <img src="https://randomuser.me/api/portraits/men/24.jpg" alt="Imran Baloch" class="post-profile-img me-3">
+        <div>
+          <span class="post-user">Imran Baloch</span>
+          <span class="post-time">1d <i class="fa-solid fa-earth-asia"></i></span>
+        </div>
+        <div class="post-menu position-absolute end-0 me-3"><i class="fa-solid fa-ellipsis-h"></i></div>
+      </div>
+      <div class="post-content">
+        <p>ویہنڈری ڈاکتر</p>
+      </div>
+      <div class="post-media">
+        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600" alt="Feed Main" class="post-img">
+      </div>
+      <div class="post-stats d-flex justify-content-between">
+        <span><i class="fa-regular fa-thumbs-up"></i> <i class="fa-regular fa-face-grin-hearts"></i> 20</span>
+        <span>2 comments</span>
+      </div>
+      <div class="post-actions">
+        <button class="post-action-btn"><i class="fa-regular fa-thumbs-up"></i> Like</button>
+        <button class="post-action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+        <button class="post-action-btn"><i class="fa-solid fa-share"></i> Share</button>
+      </div>
+    </div>
+
+    <!-- Additional Post -->
+    <div class="post-card card mb-3">
+      <div class="post-header d-flex align-items-center position-relative">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="post-profile-img me-3">
+        <div>
+          <span class="post-user">Sarah Johnson</span>
+          <span class="post-time">3h <i class="fa-solid fa-earth-asia"></i></span>
+        </div>
+        <div class="post-menu position-absolute end-0 me-3"><i class="fa-solid fa-ellipsis-h"></i></div>
+      </div>
+      <div class="post-content">
+        <p>Just finished my morning hike! The view was absolutely breathtaking. 🏞️ #NatureLover #HikingAdventures</p>
+      </div>
+      <div class="post-stats d-flex justify-content-between">
+        <span><i class="fa-regular fa-thumbs-up"></i> <i class="fa-regular fa-face-grin-hearts"></i> 42</span>
+        <span>7 comments</span>
+      </div>
+      <div class="post-actions">
+        <button class="post-action-btn"><i class="fa-regular fa-thumbs-up"></i> Like</button>
+        <button class="post-action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+        <button class="post-action-btn"><i class="fa-solid fa-share"></i> Share</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav d-md-none">
+    <div class="container">
+      <div class="d-flex justify-content-around">
+        <a href="#" class="bottom-nav-icon active"><i class="fa-solid fa-house"></i></a>
+        <a href="#" class="bottom-nav-icon"><i class="fa-solid fa-user-group"></i></a>
+        <a href="#" class="bottom-nav-icon position-relative">
+          <i class="fa-brands fa-facebook-messenger"></i>
+          <span class="notification-badge">5</span>
+        </a>
+        <a href="#" class="bottom-nav-icon"><i class="fa-solid fa-bell"></i></a>
+        <a href="#" class="bottom-nav-icon"><i class="fa-solid fa-bars"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script>
+    // Update time in the status bar
+    function updateTime() {
+      const now = new Date();
+      const timeElement = document.querySelector('.time');
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      
+      hours = hours % 12;
+      hours = hours ? hours : 12; // the hour '0' should be '12'
+      minutes = minutes < 10 ? '0' + minutes : minutes;
+      
+      timeElement.textContent = `${hours}:${minutes} ${ampm}`;
+    }
+    
+    // Update time immediately and then every minute
+    updateTime();
+    setInterval(updateTime, 60000);
+    
+    // Add active state to navigation items
+    const navItems = document.querySelectorAll('.nav-icon, .bottom-nav-icon');
+    navItems.forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Remove active class from all nav items
+        navItems.forEach(nav => nav.classList.remove('active'));
+        // Add active class to clicked item
+        this.classList.add('active');
+      });
+    });
+    
+    // Add like functionality
+    const likeButtons = document.querySelectorAll('.post-action-btn:first-child');
+    likeButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        this.classList.toggle('liked');
+        if (this.classList.contains('liked')) {
+          this.innerHTML = '<i class="fa-solid fa-thumbs-up"></i> Liked';
+          this.style.color = '#1877f2';
+        } else {
+          this.innerHTML = '<i class="fa-regular fa-thumbs-up"></i> Like';
+          this.style.color = '#65676b';
+        }
+      });
+    });
+    
+    // Make the "What's on your mind" input clickable
+    const mindInput = document.querySelector('.create-post-input');
+    mindInput.addEventListener('click', function() {
+      alert('Create Post functionality would go here!');
+    });
+    
+    // Make the "Create story" clickable
+    const createStory = document.querySelector('.create-story');
+    createStory.addEventListener('click', function() {
+      alert('Create Story functionality would go here!');
+    });
+  </script>
+</body>
+</html>
